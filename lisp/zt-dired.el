@@ -246,4 +246,10 @@ Ex: mpv file1 file2 file3 file4..."
   (setq wdired-create-parent-directories t))
 
 
+(with-eval-after-load 'dired-x
+  (dolist (ext '(".map" ".bin" ".a"))
+    (setq dired-omit-extensions
+          (delete ext dired-omit-extensions))))
+
+
 (provide 'zt-dired)

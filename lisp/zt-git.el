@@ -1,25 +1,17 @@
 (use-package git-link
+  :ensure t  
   :config
   (global-set-key (kbd "C-c g l") 'git-link)
   )
 
 (use-package magit
+  :ensure t  
   :custom
   (magit-display-buffer-function #'magit-display-buffer-same-window-except-diff-v1))
 
-;; (use-package git-gutter
-;;   :defer nil
-;;   :config
-;;   (setq git-gutter:modified-sign "|")
-;;   (setq git-gutter:added-sign "|")
-;;   (setq git-gutter:deleted-sign "|")
-;;   (global-git-gutter-mode t)
-;;   )
-
-;;emacs solo buffer gutter?
 
 (use-package diff-hl
-  :defer nil
+  :ensure t
   :hook
   (after-init . global-diff-hl-mode)
   (after-init . diff-hl-flydiff-mode)

@@ -34,4 +34,30 @@
 
 (setq custom-safe-themes t)
 
+(defun zt/monitor-width ()
+  (let* ((attrs (frame-monitor-attributes))
+         (geom  (alist-get 'geometry attrs)))
+    (nth 2 geom)))
+
+(defvar zt/default-font
+  (if (>= (zt/monitor-width) 3840)
+      ;; "Sarasa Mono SC-20"
+    ;; "Sarasa Mono SC-12")
+      "Iosevka NF-20"
+    "Iosevka NF-12")
+  "My preferred default font for graphical Emacs frames.")
+
+(when (display-graphic-p)
+  (set-frame-font zt/default-font nil t))
+
+(defun zt/set-default-font (frame)
+  (with-selected-frame frame
+    (when (display-graphic-p)
+      (set-frame-font zt/default-font nil t))))
+
+(add-hook 'after-make-frame-functions #'zt/set-default-font)
+
+
 (require 'zt-themes)
+(require 'zt-essentials)
+(require 'zt-git)
