@@ -20,18 +20,22 @@ IMPORTANT NOTE: If you disable this or choose another theme, also check
   :group 'emacs-solo)
 
 
-(use-package doom-modeline
-  :init
-  (doom-modeline-mode 1)
-  :custom
-  (doom-modeline-height 15)
-  :config
-  (doom-modeline-def-segment space-tree
-                             (space-tree-modeline-lighter))
-  (doom-modeline-add-segment 'space-tree 'window-number))
+;; (use-package doom-modeline
+;;   :init
+;;   (doom-modeline-mode 1)
+;;   :custom
+;;   (doom-modeline-height 15)
+;;   :config
+;;   (doom-modeline-def-segment space-tree
+;;                              (space-tree-modeline-lighter))
+;;   (doom-modeline-add-segment 'space-tree 'window-number))
+
+;; (use-package doom-modeline
+;;   :ensure t
+;;   :init (doom-modeline-mode 1))
 
 (use-package rainbow-delimiters
-  :defer nil
+  :ensure t
   :hook (prog-mode . rainbow-delimiters-mode)
   :config
   (custom-set-faces
