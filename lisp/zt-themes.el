@@ -21,8 +21,14 @@ IMPORTANT NOTE: If you disable this or choose another theme, also check
 
 
 (use-package doom-modeline
-  :init (doom-modeline-mode 1)
-  :custom ((doom-modeline-height 15)))
+  :init
+  (doom-modeline-mode 1)
+  :custom
+  (doom-modeline-height 15)
+  :config
+  (doom-modeline-def-segment space-tree
+                             (space-tree-modeline-lighter))
+  (doom-modeline-add-segment 'space-tree 'window-number))
 
 (use-package rainbow-delimiters
   :defer nil

@@ -14,7 +14,7 @@ isn't there and triggers an error"
         (progn
           ad-do-it)
       (error
-       (if ediff-do-hexl-diff 
+       (if ediff-do-hexl-diff
            (let ((buf-A (find-file-noselect file-A))
                  (buf-B (find-file-noselect file-B)))
              (with-current-buffer buf-A
@@ -78,7 +78,7 @@ The DWIM behaviour of this command is as follows:
             (let ((proc (start-process "win32yank" "*Messages*" "win32yank.exe" "-i")))
               (process-send-string proc text)
               (process-send-eof proc)))))
-  
+
   (setq interprogram-paste-function
         (lambda ()
           (shell-command-to-string "win32yank.exe -o"))))
@@ -207,6 +207,14 @@ With CHOOSE-ENGINE (prefix arg), prompt for a search engine template first."
              (goto-char (point-min))
              (read-only-mode 1))))))))
 
+(defun zt/timecard-sum ()
+  (interactive)
+  (let ((sum 0.0))
+    (save-excursion
+      (goto-char (point-min))
+      (while (re-search-forward "-?[0-9]+\\.[0-9]+" nil t)
+        (setq sum (+ sum (string-to-number (match-string 0))))))
+    (message "Total: %.2f Hours" sum)))
+
+
 (provide 'zt-utils)
-
-

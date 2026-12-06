@@ -1,76 +1,92 @@
-;; ;;; │ EGLOT
+
 ;; (use-package eglot
-;;   :ensure nil
-;;   :staright nil
-;;   :custom
-;;   (eglot-autoshutdown t)
-;;   (eglot-events-buffer-size 0)
-;;   (eglot-events-buffer-config '(:size 0 :format full))
-;;   (eglot-prefer-plaintext nil)
-;;   (jsonrpc-event-hook nil)
-;;   (eglot-code-action-indications nil) ;; EMACS-31 -- annoying as hell
-;;   :init
-;;   (fset #'jsonrpc--log-event #'ignore)
+;;   :defer nil
+;;   :hook
+;;   ((c-mode . eglot-ensure)
+;;    (c-ts-mode . eglot-ensure)
+;;    (c++-mode . eglot-ensure)
+;;    (c++-ts-mode . eglot-ensure))
 
-;;   (setq-default eglot-workspace-configuration (quote
-;;                                                (:gopls (:hints (:parameterNames t)))))
+;;   :bind
+;;   (:map eglot-mode-map
+;;         ("C-c h" . eglot-inlay-hints-mode))
 
-;;   (defun emacs-solo/eglot-setup ()
-;;     "Setup eglot mode with specific exclusions."
-;;     (unless (eq major-mode 'emacs-lisp-mode)
-;;       (eglot-ensure)))
-
-;;   (add-hook 'prog-mode-hook #'emacs-solo/eglot-setup)
-
-;;   (with-eval-after-load 'eglot
-;;     (add-to-list 'eglot-server-programs '((ruby-mode ruby-ts-mode) "ruby-lsp")))
-
-;;   :bind (:map
-;;          eglot-mode-map
-;;          ("C-c l a" . eglot-code-actions)
-;;          ("C-c l o" . eglot-code-action-organize-imports)
-;;          ("C-c l r" . eglot-rename)
-;;          ("C-c l i" . eglot-inlay-hints-mode)
-;;          ("C-c l f" . eglot-format)))
-
-;; ;;; │ FLYMAKE
-;; (use-package flymake
-;;   :ensure nil
-;;   :straight nil
-;;   :defer t
-;;   :hook (prog-mode-hook . flymake-mode)
-;;   :bind (:map flymake-mode-map
-;;               ("M-8" . flymake-goto-next-error)
-;;               ("M-7" . flymake-goto-prev-error)
-;;               ("C-c ! n" . flymake-goto-next-error)
-;;               ("C-c ! p" . flymake-goto-prev-error)
-;;               ("C-c ! l" . flymake-show-buffer-diagnostics)
-;;               ("C-c ! t" . toggle-flymake-diagnostics-at-eol))
-;;   :custom
-;;   (flymake-show-diagnostics-at-end-of-line nil)
-;;   ;; (flymake-show-diagnostics-at-end-of-line 'short)
-;;   (flymake-indicator-type 'margins)
-;;   (flymake-margin-indicators-string
-;;    `((error "!" compilation-error)      ;; Alternatives: », E, W, i, !, ?, ⚠️)
-;;      (warning "?" compilation-warning)
-;;      (note "i" compilation-info)))
 ;;   :config
-;;   ;; Define the toggle function
-;;   (defun toggle-flymake-diagnostics-at-eol ()
-;;     "Toggle the display of Flymake diagnostics at the end of the line
-;; and restart Flymake to apply the changes."
-;;     (interactive)
-;;     (setq flymake-show-diagnostics-at-end-of-line
-;;           (not flymake-show-diagnostics-at-end-of-line))
-;;     (flymake-mode -1) ;; Disable Flymake
-;;     (flymake-mode 1)  ;; Re-enable Flymake
-;;     (message "Flymake diagnostics at end of line: %s"
-;;              (if flymake-show-diagnostics-at-end-of-line
-;;                  "Enabled" "Disabled"))))
+;;   (add-to-list 'eglot-server-programs
+;;    '((c-mode c-ts-mode c++-mode c++-ts-mode) .
+;;      ("clangd"
+;;       "--background-index"
+;;       "--clang-tidy"
+;;       "--completion-style=detailed"
+;;       "--header-insertion=never"
+;;       "--query-driver=C:/NXP/S32DS.3.6.1/S32DS/build_tools/gcc_v10.2/gcc-10.2-arm32-eabi/bin/arm-none-eabi-gcc.exe"))))
+
+
 (use-package eglot
+  :defer nil
   :hook
-  (c-ts-mode . eglot-ensure)
-  )
+  ((c-mode . eglot-ensure)
+   (c-ts-mode . eglot-ensure)
+   (c++-mode . eglot-ensure)
+   (c++-ts-mode . eglot-ensure))
+
+  :bind
+  (:map eglot-mode-map
+        ("C-c h" . eglot-inlay-hints-mode))
+
+  :config
+  (defun my-project-compile-db ()
+    (let* ((root (project-root (project-current)))
+           (dbs (directory-files-recursively
+                 root
+                 "^compile_commands\\.json$")))
+      (completing-read
+       "Compilation database: "
+       dbs nil t)))
+
+  (defun my-clangd-command (_interactive)
+    (list
+     "clangd"
+     "--background-index"
+     "--clang-tidy"
+     "--completion-style=detailed"
+     "--header-insertion=never"
+     (concat "--compile-commands-dir="
+             (file-name-directory
+              (my-project-compile-db)))
+     "--query-driver=C:/NXP/S32DS.3.6.1/S32DS/build_tools/gcc_v10.2/gcc-10.2-arm32-eabi/bin/arm-none-eabi-gcc.exe"))
+
+  (setf (alist-get
+         '(c-mode c-ts-mode c++-mode c++-ts-mode)
+         eglot-server-programs
+         nil nil #'equal)
+        #'my-clangd-command))
 
 
+(add-hook 'c-ts-mode-hook
+          (lambda ()
+            (message "C-TS HOOK FIRED")))
+
+(add-hook 'c-ts-mode-hook #'eglot-ensure)
+
+(defun zt/generate-compile-commands ()
+  (interactive)
+  (let* ((project-root (project-root (project-current t)))
+         (app-dirs
+          (seq-filter
+           #'file-directory-p
+           (directory-files project-root t "^App")))
+         (selected-dir
+          (completing-read
+           "App directory: "
+           (mapcar #'file-name-nondirectory app-dirs)
+           nil t))
+         (build-dir
+          (expand-file-name selected-dir project-root)))
+    (let ((default-directory build-dir))
+      (compile
+       "python -m compiledb make -j14 -Bn main-build && cmd /c copy /Y compile_commands.json ..\\compile_commands.json"))))
+
+
+;; (compile "python -m compiledb make -j14 -Bn main-build && copy /Y compile_commands.json ..\\compile_commands.json")
 (provide 'zt-eglot)

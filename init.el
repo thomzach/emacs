@@ -30,7 +30,7 @@
                     (number-to-string (length package-activated-list)))))
 
   (message (emacs-init-time))
-  
+
   :bind
   (("M-o" . other-window)
    ("C-," . duplicate-dwim)
@@ -49,6 +49,7 @@
    ("C-c o" . occur)
    )
   :custom
+  (window-sides-vertical t)
   (treesit-font-lock-level 4)
   (completion-ignore-case t)
   (delete-by-moving-to-trash t)
@@ -153,7 +154,7 @@
   (grep-command "rg -nS --no-heading ")
   (grep-find-ignored-directories
    '("SCCS" "RCS" "CVS" "MCVS" ".src" ".svn" ".jj" ".git" ".hg" ".bzr" "_MTN" "_darcs" "{arch}" "node_modules" "build" "dist"))
-  
+
   ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
   :config
   ;; (toggle-frame-maximized)
@@ -179,7 +180,7 @@
   (make-directory (expand-file-name "cache/auto-saves/" user-emacs-directory) t)
   (setq auto-save-list-file-prefix (expand-file-name "cache/auto-saves/sessions/" user-emacs-directory)
         auto-save-file-name-transforms `((".*" ,(expand-file-name "cache/auto-saves/" user-emacs-directory) t)))
- 
+
   ;; TRAMP specific HACKs
   ;; See https://coredumped.dev/2025/06/18/making-tramp-go-brrrr./
   (connection-local-set-profile-variables
@@ -209,7 +210,7 @@
                (list "d"
                      (lambda (buffer) (diff-buffer-with-file (buffer-file-name buffer)))
                      "show diff between the buffer and its file"))
-  
+
   ;; On Terminal: changes the vertical separator to a full vertical line
   ;;              and truncation symbol to a right arrow
   (set-display-table-slot standard-display-table 'vertical-border ?\u2502)
@@ -267,7 +268,7 @@
   (setenv "PAGER" "cat")
   ;; So rebase from eshell opens with a bit of syntax highlight
   (add-to-list 'auto-mode-alist '("/git-rebase-todo\\'" . conf-mode))
-  
+
   ;; Makes any xref buffer "exportable" to a grep buffer with "E" so you can edit it with "e".
   (defun emacs-solo/xref-to-grep-compilation ()
     "Export the current Xref results to a grep-like buffer (Emacs 30+)."
@@ -305,7 +306,29 @@
               (let ((private-file (expand-file-name "private.el" user-emacs-directory)))
                 (when (file-exists-p private-file)
                   (load private-file)))))
-  
+
+  (defvar-keymap help-apropos-map
+    :doc "Keymap for apropos subcommands."
+    "a"   #'apropos
+    "l"   #'apropos-library
+    "f"   #'apropos-function
+    "x"   #'apropos-command
+    "v"   #'apropos-variable
+    "V"   #'apropos-local-variable
+    "u"   #'apropos-user-option
+    "d"   #'apropos-documentation
+    "C-f" #'customize-apropos-faces
+    "g"   #'customize-apropos-groups
+    "o"   #'customize-apropos-options
+    "c"   #'customize-apropos
+    "i"   #'info-apropos)
+  (keymap-set help-map "a" help-apropos-map)
+
+  (with-eval-after-load 'dired-x
+    (dolist (ext '(".map" ".bin" ".a"))
+      (setq dired-omit-extensions
+            (delete ext dired-omit-extensions))))
+
 ) ;; EMACS
 
 ;;; COMPILATION
@@ -327,8 +350,8 @@
   :config (auto-compile-on-load-mode))
 
 ;; (set-face-attribute 'default nil :font "Blex Mono Nerd Font" :height 200)
-;; (set-face-attribute 'default nil :font "Iosevka NF" :height 200)
 ;; (set-face-attribute 'default nil :font "Iosevka NF")
+;; (set-face-attribute 'default nil :font "Sarasa Mono CL")
 
 (defun zt/monitor-width ()
   (let* ((attrs (frame-monitor-attributes))
@@ -337,6 +360,8 @@
 
 (defvar zt/default-font
   (if (>= (zt/monitor-width) 3840)
+      ;; "Sarasa Mono SC-20"
+    ;; "Sarasa Mono SC-12")
       "Iosevka NF-20"
     "Iosevka NF-12")
   "My preferred default font for graphical Emacs frames.")
@@ -389,6 +414,7 @@
 
 ;; (add-to-list 'auto-mode-alist '("\\.ino\\'" . c++-ts-mode))
 (add-to-list 'auto-mode-alist '("\\.cpp\\'" . c-ts-mode))
+(add-to-list 'auto-mode-alist '("\\.inc\\'" . c-ts-mode))
 ;; (add-to-list 'auto-mode-alist '("\\.c\\'" . c-ts-mode))
 ;; (add-to-list 'auto-mode-alist '("\\.h\\'" . c-ts-mode))
 
@@ -452,7 +478,7 @@
 ;;   :hook (after-init-hook . electric-pair-mode))
 
 (use-package smartparens
-  :defer nil  
+  :defer nil
   :ensure smartparens  ;; install the package
   :hook (prog-mode text-mode markdown-mode) ;; add `smartparens-mode` to these hooks
   :config
@@ -499,6 +525,7 @@
   (envrc-global-mode))
 
 (use-package rg
+  :defer nil
   :config
   (rg-enable-default-bindings)
   :custom
@@ -557,17 +584,23 @@
 (use-package perfect-margin
   :defer nil
   :config
+  (setq perfect-margin-visible-width 150)
   (perfect-margin-mode t))
+
+;; (use-package pdf-tools
+;;   :defer nil
+;;   :config
+;;   (pdf-tools-install t) ;; compile binaries
+;;   (setq pdf-view-use-imagemagick t)
+;;   (setq pdf-view-midnight-colors '("white" . "black"))
+;;   (add-hook 'pdf-view-mode-hook
+;;             (lambda ()
+;;               (pdf-view-midnight-minor-mode 1))))
 
 (use-package pdf-tools
   :defer nil
   :config
-  (pdf-tools-install t) ;; compile binaries
-  (setq pdf-view-use-imagemagick t)
-  (setq pdf-view-midnight-colors '("white" . "black"))
-  (add-hook 'pdf-view-mode-hook
-            (lambda ()
-              (pdf-view-midnight-minor-mode 1))))
+  (pdf-tools-install))
 
 (add-to-list 'auto-mode-alist '("\\.pdf\\'" . pdf-view-mode))
 
@@ -576,17 +609,22 @@
       (let ((shell-file-name "C:\\Program Files\\Git\\bin\\bash.exe"))
             (shell "*bash*")))
 
-(let ((mingw64 "C:/msys64/mingw64/bin")
+(let ((user-bin "C:/Users/zthomas/bin")
+      (mingw64 "C:/msys64/mingw64/bin")
       (msys2 "C:/msys64/usr/bin")
-      (user-bin "C:/Users/zthomas/bin")
-      (clangd "C:/Users/zthomas/bin/clangd_21.1.8/bin"))
+      (ucrt64 "C:/msys64/ucrt64/bin")
+      (clangd "C:/Users/zthomas/bin/clangd_21.1.8/bin")
+      (python " C:/Users/zthomas/AppData/Local/Microsoft/WindowsApp"))
   ;; Add to Emacs exec-path
-  (add-to-list 'exec-path mingw64)
-  (add-to-list 'exec-path msys2)
+  ;; (add-to-list 'exec-path python)
+  ;; (add-to-list 'exec-path mingw64)
+  ;; ;; (add-to-list 'exec-path msys2)
   (add-to-list 'exec-path user-bin)
   (add-to-list 'exec-path clangd)
-  ;; Prepend to PATH environment variable
-  (setenv "PATH" (concat mingw64 ";" msys2 ";" (getenv "PATH"))))
+  ;; (add-to-list 'exec-path ucrt64)
+  ;; ;; Prepend to PATH environment variable
+  ;; (setenv "PATH" (concat mingw64 ";" ucrt64 ";" python ";" (getenv "PATH")))
+  )
 
 
 (defun eshell/bash (&rest args)
@@ -637,7 +675,7 @@ With a single C-u prefix, only clock in (leave clock running)."
   :defer nil
   :straight nil
   :init
-  (setq flyspell-mode-map nil)  
+  (setq flyspell-mode-map nil)
   (add-hook 'prog-mode-hook #'flyspell-prog-mode)
   (add-hook 'org-mode-hook #'flyspell-mode)
   :config
@@ -682,10 +720,114 @@ With a single C-u prefix, only clock in (leave clock running)."
 (setq org-clock-heading-function #'zt/org-clock-get-file-title)
 
 ;Clear the eshell buffer.
-(defun eshell/clear ()      
+(defun eshell/clear ()
    (let ((eshell-buffer-maximum-lines 0)) (eshell-truncate-buffer)))
 
 (setq org-refile-targets
       '((org-agenda-files :maxlevel . 2)))
 
-;test
+;; (use-package super-save
+;;   :defer nil
+;;   :ensure t
+;;   :config
+;;   ;; Save buffers automatically when Emacs is idle
+;;   (setq super-save-auto-save-when-idle t)
+;;   ;; Don't display "Wrote file..." messages in the echo area
+;;   (setq super-save-silent t)
+;;   ;; Disable the built-in auto-save (backup files) since super-save handles it
+;;   (setq auto-save-default nil)
+;;   (super-save-mode +1))
+
+;; (auto-save-visited-mode +1)
+;; (setq auto-save-visited-interval 60)
+(add-hook 'before-save-hook 'delete-trailing-whitespace)
+
+
+(require 'zt-ai)
+
+(use-package majutsu
+  :straight (:host github :repo "0WD0/majutsu"))
+
+;; (use-package space-tree
+;;   :defer nil
+;;   :straight (:host github :repo "chiply/space-tree")
+;;   :config
+;;   (space-tree-init)
+;;   :bind (("C-!" . space-tree-to-1)
+;;          ("C-@" . space-tree-to-2)
+;;          ("C-#" . space-tree-to-3)
+;;          ("C-$" . space-tree-to-4)))
+
+(use-package elfeed)
+(put 'upcase-region 'disabled nil)
+
+;; (defun highlight-changes-mode-turn-off ()
+;;   (and highlight-changes-mode (highlight-changes-mode -1)))
+
+;; (defun highlight-changes-auto ()
+;;   (when (buffer-file-name)
+;;     (highlight-changes-mode-turn-on)
+;;     (add-hook 'after-save-hook #'highlight-changes-mode-turn-on nil t)
+;;     (add-hook 'before-save-hook #'highlight-changes-mode-turn-off nil t)))
+
+;; (add-hook 'text-mode-hook #'highlight-changes-auto)
+
+(use-package perspective
+  :bind
+  ("C-x C-b" . persp-ibuffer)         ; or use a nicer switcher, see below
+  :custom
+  (persp-mode-prefix-key (kbd "C-x x"))  ; pick your own prefix key here
+  :init
+  (persp-mode))
+
+(use-package ghostel
+  :ensure t
+  :commands ghostel
+  :init
+  (setq ghostel-shell "C:/Program Files/Git/bin/bash.exe")
+  :bind
+  (("C-c t" . ghostel)))
+
+;; (use-package tabspaces
+;;   ;; use this next line only if you also use straight, otherwise ignore it.
+;;   :straight (:type git :host github :repo "mclear-tools/tabspaces")
+;;   :hook (after-init . tabspaces-mode) ;; use this only if you want the minor-mode loaded at startup.
+;;   :commands (tabspaces-switch-or-create-workspace
+;;              tabspaces-open-or-create-project-and-workspace)
+;;   :custom
+;;   (tabspaces-use-filtered-buffers-as-default t)
+;;   (tabspaces-default-tab "Default")
+;;   (tabspaces-remove-to-default t)
+;;   (tabspaces-include-buffers '("*scratch*"))
+;;   (tabspaces-initialize-project-with-todo t)
+;;   (tabspaces-todo-file-name "project-todo.org")
+;;   ;; sessions
+;;   (tabspaces-session t)
+;;   (tabspaces-session-auto-restore t)
+;;   ;; additional options
+;;   (tabspaces-fully-resolve-paths t)  ; Resolve relative project paths to absolute
+;;   (tabspaces-exclude-buffers '("*Messages*" "*Compile-Log*"))  ; Additional buffers to exclude
+;;   (tab-bar-new-tab-choice "*scratch*"))
+
+;; ;; Optional: treat plain directories containing a .project file as
+;; ;; projects, so they work with tabspaces without version control.
+;; ;; See the "Non-VC Projects" section below.
+;; (setq project-vc-extra-root-markers '(".projectile"))
+
+(use-package org-timegrid
+  :ensure t
+  ;; :bind ("C-c a c" . org-timegrid-week)
+  :init
+  (setq org-timegrid-org-capture-file "~/org/calendar.org"
+        org-timegrid-org-tag-color-alist
+        '(("work" . indigo) ("personal" . green)))
+  :config
+  (require 'org-timegrid-org))
+
+(use-package org-timegrid-agenda
+  :ensure nil
+  :after org-agenda
+  :config
+  (org-timegrid-agenda-mode 1))
+
+

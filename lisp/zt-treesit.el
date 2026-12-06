@@ -49,7 +49,15 @@
             (lambda ()
               (setq indent-tabs-mode t))))
 
-
+(use-package cmake-ts-mode
+  :mode ("CMakeLists\\.txt\\'" "\\.cmake\\'")
+  :config
+  (add-to-list
+   'treesit-language-source-alist
+   '(cmake
+     "https://github.com/uyha/tree-sitter-cmake"
+     "master"
+     "src")))
 
 ;; (use-package c++-ts-mode
 ;;   :straight nil

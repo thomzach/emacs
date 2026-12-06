@@ -1,4 +1,5 @@
 (use-package multiple-cursors
+  :defer nil
   :config
   (setq mc/always-run-for-all t)
   :bind
@@ -52,13 +53,13 @@
   ("M-s" . flash-jump)
   :config
   ;; (require 'flash-isearch)
-  ;; (flash-isearch-mode 1)  
+  ;; (flash-isearch-mode 1)
   )
 
 (use-package move-text
   :bind
-  ("M-p" . move-text-up)
-  ("M-n" . move-text-down)
+  ("M-P" . move-text-up)
+  ("M-N" . move-text-down)
   )
 
 (provide 'zt-editing)

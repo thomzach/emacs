@@ -1,14 +1,15 @@
 (use-package org
   :defer nil
-  :straight nil  
+  :straight nil
   :init
   (add-hook 'org-mode-hook #'visual-line-mode)
   (add-hook 'org-mode-hook #'org-indent-mode)
   (org-clock-persistence-insinuate)
   :bind
   (:map org-mode-map
-        ("C-," . nil))  
+        ("C-," . nil))
   :config
+  (setq org-agenda-start-with-log-mode t)
   (setq org-return-follows-link t)
   (setq org-clock-idle-time nil)
   (setq org-directory "~/org/")

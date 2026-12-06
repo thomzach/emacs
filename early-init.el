@@ -107,7 +107,7 @@ If reset values are nil, nothing is reset."
 (setq warning-minimum-level :error)
 (setq warning-suppress-types '((lexical-binding)))
 
-;;;;; PACKAGE 
+;;;;; PACKAGE
 
 (defvar bootstrap-version)
 (let ((bootstrap-file
