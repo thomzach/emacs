@@ -34,3 +34,8 @@
 (setq user-lisp-directory (locate-user-emacs-file "lisp/"))
 
 (add-hook 'after-init-hook (lambda () (set-frame-name "Home")))
+
+(add-to-list 'default-frame-alist
+             '(background-color . "#1e1e2e"))
+(add-to-list 'initial-frame-alist
+             '(background-color . "#1e1e2e"))
