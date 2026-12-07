@@ -1,13 +1,14 @@
 
 (use-package denote
+  :ensure t
   :hook (dired-mode . denote-dired-mode)
   :bind
   (("C-c n n" . denote-open-or-create)
-   ;; ("C-c n r" . denote-rename-file)
-   ;; ("C-c n l" . denote-link-or-create)
-   ;; ("C-c n b" . denote-backlinks)
-   ;; ("C-c n d" . denote-dired)
-   ;; ("C-c n g" . denote-grep)
+   ("C-c n r" . denote-rename-file)
+   ("C-c n l" . denote-link-or-create)
+   ("C-c n b" . denote-backlinks)
+   ("C-c n d" . denote-dired)
+   ("C-c n g" . denote-grep)
    )
   :config
   (setq denote-directory (expand-file-name "~/org/denote/"))
@@ -35,28 +36,29 @@
   ;; Read the doc string of `denote-journal-title-format'.
   (setq denote-journal-title-format "%B %Y"))
 
-(use-package denote-agenda
-  :defer nil
-  :config
-  ;; (setq denote-agenda-include-regexp
-  ;;       "_\\(project\\|meetings\\|feature\\)")
-  (setq denote-agenda-include-regexp
-        "_\\(journal\\)")
-  (denote-agenda-insinuate))
+;; (use-package denote-agenda
+;;   :defer nil
+;;   :config
+;;   ;; (setq denote-agenda-include-regexp
+;;   ;;       "_\\(project\\|meetings\\|feature\\)")
+;;   (setq denote-agenda-include-regexp
+;;         "_\\(journal\\)")
+;;   (denote-agenda-insinuate))
 
-(use-package howm
-  :defer nil
-  :custom
-  (howm-directory "~/howm")
-  (howm-file-name-format "%Y/%m/%Y-%m-%d-%H%M%S.org")
+;; (use-package howm
+;;   :ensure t
+;;   :defer nil
+;;   :custom
+;;   (howm-directory "~/howm")
+;;   (howm-file-name-format "%Y/%m/%Y-%m-%d-%H%M%S.org")
 
-  ;; ;; Use org-mode for all howm files
-  ;; (howm-view-use-grep t)
+;;   ;; ;; Use org-mode for all howm files
+;;   ;; (howm-view-use-grep t)
 
-  :config
-  (add-to-list 'auto-mode-alist
-               (cons (concat (regexp-quote howm-directory) "/.*\\.org$")
-                     'org-mode)))
+;;   :config
+;;   (add-to-list 'auto-mode-alist
+;;                (cons (concat (regexp-quote howm-directory) "/.*\\.org$")
+;;                      'org-mode)))
 
 
 (use-package howm

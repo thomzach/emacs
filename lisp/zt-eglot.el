@@ -23,7 +23,6 @@
 
 
 (use-package eglot
-  :defer nil
   :hook
   ((c-mode . eglot-ensure)
    (c-ts-mode . eglot-ensure)
@@ -86,7 +85,8 @@
     (let ((default-directory build-dir))
       (compile
        "python -m compiledb make -j14 -Bn main-build && cmd /c copy /Y compile_commands.json ..\\compile_commands.json"))))
-
-
 ;; (compile "python -m compiledb make -j14 -Bn main-build && copy /Y compile_commands.json ..\\compile_commands.json")
+
+(remove-hook 'xref-backend-functions #'etags--xref-backend)
+
 (provide 'zt-eglot)

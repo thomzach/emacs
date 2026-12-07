@@ -1,4 +1,5 @@
 (use-package vertico
+  :ensure t
   :init
   (vertico-mode)
   (setq vertico-scroll-margin 0)
@@ -9,6 +10,7 @@
 
 ;; Enable rich annotations using the Marginalia package
 (use-package marginalia
+  :ensure t
   ;; Either bind `marginalia-cycle' globally or only in the minibuffer
   :bind (("M-A" . marginalia-cycle)
          :map minibuffer-local-map
@@ -22,6 +24,7 @@
   (marginalia-mode))
 
 (use-package consult
+  :ensure t
   :bind
   (
       ("C-x b" . consult-buffer)

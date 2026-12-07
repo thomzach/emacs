@@ -1,5 +1,6 @@
 ;; Optionally use the `orderless' completion style.
 (use-package orderless
+  :ensure t
   :custom
   ;; Configure a custom style dispatcher (see the Consult wiki)
   ;; (setq orderless-style-dispatchers '(+orderless-dispatch)
@@ -21,6 +22,7 @@
      )))
 
 (use-package corfu
+  :ensure t
   :after orderless
   ;; Optional customizations
   :custom
@@ -50,10 +52,12 @@
   (global-corfu-mode))
 
 (use-package nerd-icons-corfu
+  :ensure t
   :config
   (add-to-list 'corfu-margin-formatters #'nerd-icons-corfu-formatter))
 
 (use-package cape
+  :ensure t
   ;; Bind dedicated completion commands
   ;; Alternative prefix keys: C-c p, M-p, M-+, ...
   ;; :bind (("C-c p p" . completion-at-point) ;; capf
@@ -93,6 +97,7 @@
 ;;   :init (global-company-mode))
 
 (use-package capf-autosuggest
+  :ensure t
   :config
   (add-hook 'comint-mode-hook #'capf-autosuggest-mode)
   (add-hook 'eshell-mode-hook #'capf-autosuggest-mode)

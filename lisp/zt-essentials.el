@@ -16,6 +16,10 @@
 (define-key global-map (kbd "C-M-.") #'rg-dwim-project-dir)
 (define-key global-map (kbd "C-c o") #'occur)
 
+(global-set-key (kbd "C-1") 'delete-other-windows)
+(global-set-key (kbd "C-2") 'split-window-below)
+(global-set-key (kbd "C-3") 'split-window-right)
+
 ;; (setq cursor-type 'bar)
 
 ;; Default modes
@@ -144,6 +148,16 @@
               (when (file-exists-p private-file)
                 (load private-file)))))
 
+(which-key-mode 1)
+(setq which-key-idle-delay 0.1)
+
+(use-package rg
+  :ensure t
+  :config
+  (rg-enable-default-bindings)
+  :custom
+  (rg-ignore-case 'smart)
+  (rg-command-line-flags '("--no-ignore")))
 
 (provide 'zt-essentials)
 

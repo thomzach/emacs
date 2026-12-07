@@ -36,7 +36,8 @@
 
 
 (use-package projectile
-  :diminish projectile-mode
+  :ensure t
+  ;; :diminish projectile-mode
   :bind-keymap
   ("C-x p" . projectile-command-map)
   :init
