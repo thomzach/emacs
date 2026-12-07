@@ -1,39 +1,3 @@
-(defcustom emacs-solo-use-custom-theme 'catppuccin
-  "Select which `emacs-solo` customization theme to use.
-
-- nil: Disable custom theme
-- 'catppuccin: Use customizations for Catppuccin
-- 'crafters: Use customizations for the Crafters theme
-
-IMPORTANT NOTE: If you disable this or choose another theme, also check
-`emacs-solo-avoid-flash-options` to ensure compatibility."
-  :type '(choice
-          (const :tag "Disabled" nil)
-          (const :tag "Catppuccin" catppuccin)
-          (const :tag "Crafters" crafters)
-          (const :tag "Matrix" matrix))
-  :group 'emacs-solo)
-
-(defcustom emacs-solo-enable-rainbown-delimiters nil
-  "Enable `emacs-solo-enable-rainbown-delimiters'."
-  :type 'boolean
-  :group 'emacs-solo)
-
-
-;; (use-package doom-modeline
-;;   :init
-;;   (doom-modeline-mode 1)
-;;   :custom
-;;   (doom-modeline-height 15)
-;;   :config
-;;   (doom-modeline-def-segment space-tree
-;;                              (space-tree-modeline-lighter))
-;;   (doom-modeline-add-segment 'space-tree 'window-number))
-
-;; (use-package doom-modeline
-;;   :ensure t
-;;   :init (doom-modeline-mode 1))
-
 (use-package rainbow-delimiters
   :ensure t
   :hook (prog-mode . rainbow-delimiters-mode)
@@ -51,59 +15,6 @@ IMPORTANT NOTE: If you disable this or choose another theme, also check
    ))
 
 (add-hook 'prog-mode-hook 'rainbow-delimiters-mode)
-
-;;; │ EMACS-SOLO-RAINBOW-DELIMITERS
-;;
-;;  Colorizes matching delimiters
-;;
-;;  FIXME: Make it play nice with treesitter modes
-;;
-;; (use-package emacs-solo-rainbow-delimiters
-;;   :if emacs-solo-enable-rainbown-delimiters
-;;   :ensure nil
-;;   :straight nil
-;;   :no-require t
-;;   :defer t
-;;   :init
-;;   (defun emacs-solo/rainbow-delimiters ()
-;;     "Apply simple rainbow coloring to parentheses, brackets, and braces in the current buffer.
-;; Opening and closing delimiters will have matching colors."
-;;     (interactive)
-;;     (let ((colors '(font-lock-function-name-face
-;;                     font-lock-builtin-face
-;;                     font-lock-type-face
-;;                     font-lock-keyword-face
-;;                     font-lock-variable-name-face
-;;                     font-lock-constant-face
-;;                     font-lock-string-face)))
-;;       (font-lock-add-keywords
-;;        nil
-;;        `((,(rx (or "(" ")" "[" "]" "{" "}"))
-;;           (0 (let* ((char (char-after (match-beginning 0)))
-;;                     (depth (save-excursion
-;;                              ;; Move to the correct position based on opening/closing delimiter
-;;                              (if (member char '(?\) ?\] ?\}))
-;;                                  (progn
-;;                                    (backward-char) ;; Move to the opening delimiter
-;;                                    (car (syntax-ppss)))
-;;                                (car (syntax-ppss)))))
-;;                     (face (nth (mod depth ,(length colors)) ',colors)))
-;;                (list 'face face)))))))
-;;     (font-lock-flush)
-;;     (font-lock-ensure))
-
-;;   (add-hook 'prog-mode-hook #'emacs-solo/rainbow-delimiters))
-
-
-;; (use-package all-the-icons)
-
-;; (use-package all-the-icons-completion
-;;   :after (marginalia all-the-icons)
-;;   :hook (marginalia-mode . all-the-icons-completion-marginalia-setup)
-;;   :init
-;;   (all-the-icons-completion-mode))
-
-
 
 (let ((alist '((33 . ".\\(?:\\(?:==\\|!!\\)\\|[!=]\\)")
                (35 . ".\\(?:###\\|##\\|_(\\|[#(?[_{]\\)")
@@ -135,40 +46,14 @@ IMPORTANT NOTE: If you disable this or choose another theme, also check
     (set-char-table-range composition-function-table (car char-regexp)
                           `([,(cdr char-regexp) 0 font-shape-gstring]))))
 
-;; (defun zt/apply-theme-for-frame (&optional frame)
-;;   "Apply GUI vs TTY theme for FRAME (or current frame)."
-;;   (with-selected-frame (or frame (selected-frame))
-;;     ;; Always start from a clean slate so earlier themes can't bleed through:
-;;     (mapc #'disable-theme custom-enabled-themes)
-;;     (if (display-graphic-p)
-;;         (progn
-;;           ;; ---- GUI THEME ----
-;;           ;; Pick ONE of these; comment the other out.
-;;           (load-theme 'modus-vivendi t)
-;;           ;; If you prefer catppuccin in GUI instead:
-;;           ;; (load-theme 'catppuccin t)
-;;           ;; (when (boundp 'catppuccin-flavor) (catppuccin-reload))
-;;           )
-;;       ;; ---- TERMINAL THEME ----
-;;       (load-theme 'wombat t))))
-
-;; ;; Apply immediately for the current frame:
-;; (zt/apply-theme-for-frame)
-
-;; ;; Also apply for any frames created later (useful for emacsclient/daemon):
-;; (add-hook 'after-make-frame-functions #'zt/apply-theme-for-frame)
-;; (add-hook 'tty-setup-hook (lambda () (zt/apply-theme-for-frame (selected-frame))))
-
-
 ;;; ┌──────────────────── THEMES
 ;;; │ Cattpuccin Mocha Based Theme (hacked Modus)
 ;;
 ;; This tries to follow: https://github.com/catppuccin/catppuccin/blob/main/docs/style-guide.md
 ;; With the colors from: https://github.com/catppuccin/catppuccin/ (Mocha)
 (use-package modus-themes
-  :if (eq emacs-solo-use-custom-theme 'catppuccin)
+  :if t
   :ensure nil
-  :defer t
   :custom
   (modus-themes-italic-constructs t)
   (modus-themes-bold-constructs t)
@@ -291,7 +176,7 @@ IMPORTANT NOTE: If you disable this or choose another theme, also check
 
 ;;; │ #SystemCrafters  Based Theme (hacked Modus)
 (use-package modus-themes
-  :if (eq emacs-solo-use-custom-theme 'crafters)
+  :if nil
   :ensure nil
   :defer t
   :custom
@@ -415,9 +300,7 @@ IMPORTANT NOTE: If you disable this or choose another theme, also check
 
 ;;; │ Matrix Based Theme (hacked Modus)
 (use-package modus-themes
-  :if (eq emacs-solo-use-custom-theme 'matrix)
-  :ensure nil
-  :defer t
+  :if nil
   :custom
   (modus-themes-italic-constructs t)
   (modus-themes-bold-constructs t)
@@ -566,25 +449,5 @@ IMPORTANT NOTE: If you disable this or choose another theme, also check
   :init
   (load-theme 'modus-vivendi t)
   )
-
-;;
-;; (column-number-mode)
-
-;; (dolist (mode '(org-mode-hook
-;;                 term-mode-hook
-;;                 vterm-mode-hook
-;;                 shell-mode-hook
-;;                 treemacs-mode-hook
-;;                 eshell-mode-hook))
-;;   (add-hook mode (lambda() (display-line-numbers-mode 0))))
-
-;; (global-display-line-numbers-mode t)
-;; (setq display-line-numbers-type 'relative)
-;; (dolist (mode '(
-;; 		        term-mode-hook
-;; 		        pdf-view-mode-hook
-;; 		        eshell-mode-hook))
-;;   (add-hook mode (lambda () (display-line-numbers-mode 0))))
-
 
 (provide 'zt-themes)

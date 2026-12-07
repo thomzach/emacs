@@ -74,7 +74,6 @@
 (require 'zt-dired)
 (require 'zt-window)
 
-
 (let ((user-bin "C:/Users/zthomas/bin")
       (mingw64 "C:/msys64/mingw64/bin")
       (msys2 "C:/msys64/usr/bin")

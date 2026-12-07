@@ -4,7 +4,7 @@
 ;;
 (use-package emacs-solo-clipboard
   :ensure nil
-  :straight nil  
+  :straight nil
   :no-require t
   :defer t
   :init
@@ -63,4 +63,3 @@
     (setq interprogram-paste-function
           (lambda ()
             (shell-command-to-string "xclip -selection clipboard -o"))))))
-
