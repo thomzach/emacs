@@ -35,6 +35,9 @@
 (xterm-mouse-mode 1)
 (file-name-shadow-mode 1) ; allows us to type a new path without having to delete the current one
 
+; Pastes over highlighed text
+(delete-selection-mode 1)
+
 ;; Custom settings
 (setq treesit-font-lock-level 4)
 (setq completion-ignore-case t)
@@ -53,15 +56,22 @@
 
 (setq kill-region-dwim 'emacs-word)
 (setq kill-do-not-save-duplicates t)
-(setq delete-selection-mode 1)
 (setq global-auto-revert-non-file-buffers t)
 
-(setq create-lockfiles nil)   
+(setq create-lockfiles nil)
 (setq make-backup-files nil)
 
 (setq line-number-mode t)
 (setq display-fill-column-indicator-warning nil) ; EMACS-31
 (setq history-length 300)
+
+;; (savehist-save-minibuffer-history t)    ; t is default
+;;   (savehist-additional-variables
+;;    '(kill-ring                            ; clipboard
+;;      register-alist                       ; macros
+;;      mark-ring global-mark-ring           ; marks
+;;      search-ring regexp-search-ring))     ; searches
+
 
 (setq frame-resize-pixelwise t)
 
@@ -160,5 +170,3 @@
   (rg-command-line-flags '("--no-ignore")))
 
 (provide 'zt-essentials)
-
-

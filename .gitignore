@@ -15,3 +15,4 @@ org-persist/
 projectile-bookmarks.eld
 server/
 var/
+*.elc

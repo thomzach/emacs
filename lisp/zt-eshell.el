@@ -1,2 +1,0 @@
-
-(provide 'zt-eshell)
