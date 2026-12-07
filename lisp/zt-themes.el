@@ -47,6 +47,18 @@
     (set-char-table-range composition-function-table (car char-regexp)
                           `([,(cdr char-regexp) 0 font-shape-gstring]))))
 
+(use-package doom-modeline
+  :ensure t
+  :init
+  (doom-modeline-mode 1)
+  :custom
+  (doom-modeline-height 15)
+  :config
+  (doom-modeline-def-segment space-tree
+                             (space-tree-modeline-lighter))
+  (doom-modeline-add-segment 'space-tree 'window-number))
+
+
 (use-package catppuccin-theme
   :ensure t
   :config
