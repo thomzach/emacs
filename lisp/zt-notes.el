@@ -61,6 +61,7 @@
 ;;                      'org-mode)))
 
 
+(require 'howm-org)
 (use-package howm
   :ensure t
   :init
@@ -69,7 +70,7 @@
   ;;
   ;; Format
   ;(require 'howm-markdown) ;; Write notes in markdown-mode. (*1)
-  (require 'howm-org) ;; Write notes in Org-mode. (*2)
+  ;; (require 'howm-org) ;; Write notes in Org-mode. (*2)
   ;;
   ;; Preferences
   (setq howm-directory "~/howm") ;; Where to store the files?
