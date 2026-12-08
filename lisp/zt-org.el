@@ -1,3 +1,6 @@
+;;; -*- lexical-binding: t; -*-
+
+(require 'org)
 
 (use-package org-bullets
   :ensure t)
@@ -24,6 +27,7 @@
 (global-set-key "\C-cc" 'org-capture)
 (global-set-key "\C-ca" 'org-agenda)
 
+(setq org-capture-templates nil)
 (add-to-list 'org-capture-templates
              '("t" "Add task to inbox"  entry
                (file"~/org/tasks.org")
