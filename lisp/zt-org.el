@@ -13,7 +13,6 @@
 
 (setq org-insert-heading-respect-content t)
 
-(setq org-agenda-span 'week)
 (setq org-agenda-time-grid
       '((daily today require-timed)
         ;; lines every 30 minutes
@@ -39,6 +38,9 @@
 (setq org-agenda-todo-ignore-scheduled nil)
 (setq org-agenda-custom-commands
       '(("u" "Unscheduled Tasks" todo ""
-         ((org-agenda-todo-ignore-scheduled t)))))
+         ((org-agenda-todo-ignore-scheduled t)))
+	("d" "Daily Agenda"
+	 ((agenda "" ((org-agenda-span 'day)))))
+	))
 
 (provide 'zt-org)
