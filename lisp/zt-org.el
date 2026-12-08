@@ -24,6 +24,7 @@
 (global-set-key "\C-cc" 'org-capture)
 (global-set-key "\C-ca" 'org-agenda)
 
+(setq org-capture-templates nil)
 (add-to-list 'org-capture-templates
              '("t" "Add task to inbox"  entry
                (file"~/org/tasks.org")
@@ -35,6 +36,9 @@
 (setq org-log-into-drawer t)
 (setq org-log-done 'time)
 
-(setq org-agenda-todo-ignore-scheduled t)
+(setq org-agenda-todo-ignore-scheduled nil)
+(setq org-agenda-custom-commands
+      '(("u" "Unscheduled Tasks" todo ""
+         ((org-agenda-todo-ignore-scheduled t)))))
 
 (provide 'zt-org)
