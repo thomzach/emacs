@@ -36,7 +36,10 @@
 (file-name-shadow-mode 1) ; allows us to type a new path without having to delete the current one
 
 ; Pastes over highlighed text
-(delete-selection-mode 1)
+(use-package delsel
+  :ensure nil
+  :config
+  (delete-selection-mode 1))
 
 ;; Custom settings
 (setq treesit-font-lock-level 4)
@@ -168,5 +171,10 @@
   :custom
   (rg-ignore-case 'smart)
   (rg-command-line-flags '("--no-ignore")))
+
+(use-package savehist
+  :ensure nil
+  :config
+  (savehist-mode 1))
 
 (provide 'zt-essentials)
