@@ -169,4 +169,9 @@
   (rg-ignore-case 'smart)
   (rg-command-line-flags '("--no-ignore")))
 
+(use-package savehist
+  :ensure nil
+  :config
+  (savehist-mode 1))
+
 (provide 'zt-essentials)
