@@ -1,3 +1,4 @@
+(require 'org)
 
 (use-package org-bullets
   :ensure t)
@@ -7,6 +8,8 @@
 (setq org-agenda-files '("~/org/tasks.org"))
 
 (setq org-agenda-start-with-log-mode nil)
+
+(setq org-startup-folded 'showall)
 
 (setq org-return-follows-link t)
 (setq org-M-RET-may-split-line '((default . nil)))
@@ -30,7 +33,7 @@
                "* TODO %?" :empty-lines 1))
 
 (setq org-todo-keywords '(
-			  (sequence "TODO(t)" "NEXT(n)" "|" "DONE(d)" "CANCELED(c)")))
+			  (sequence "TODO(t)" "NEXT(n)" "|" "DONE(d!)" "CANCELED(c!)")))
 
 (setq org-log-into-drawer t)
 (setq org-log-done 'time)
@@ -43,4 +46,5 @@
 	 ((agenda "" ((org-agenda-span 'day)))))
 	))
 
+;https://jeffbradberry.com/posts/2025/05/orgmode-timestamped-notes/
 (provide 'zt-org)
