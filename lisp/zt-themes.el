@@ -62,6 +62,7 @@
 (use-package catppuccin-theme
   :ensure t
   :config
+  (setq catppuccin-flavor 'frappe)
   (load-theme 'catppuccin :no-confirm))
 
 
