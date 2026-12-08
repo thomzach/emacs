@@ -26,11 +26,11 @@
 (global-set-key "\C-cc" 'org-capture)
 (global-set-key "\C-ca" 'org-agenda)
 
-(setq org-capture-templates nil)
-(add-to-list 'org-capture-templates
-             '("t" "Add task to inbox"  entry
-               (file"~/org/tasks.org")
-               "* TODO %?" :empty-lines 1))
+(setq org-capture-templates
+      '(("t" "Add task to inbox" entry
+         (file "~/org/tasks.org")
+         "* TODO %^{Task}\n:PROPERTIES:\n:CREATED: %U\n:CAPTURED: %a\n:END:\n%?"
+	 :empty-lines 1)))
 
 (setq org-todo-keywords '(
 			  (sequence "TODO(t)" "NEXT(n)" "|" "DONE(d!)" "CANCELED(c!)")))
