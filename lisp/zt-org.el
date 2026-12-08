@@ -33,9 +33,8 @@
 	 :empty-lines 1)))
 
 (setq org-todo-keywords '(
-			  (sequence "TODO(t)" "NEXT(n)" "|" "DONE(d!)" "CANCELED(c!)")))
+			  (sequence "TODO(t)" "NEXT(n)" "|" "DONE(d)" "CANCELED(c)")))
 
-(setq org-log-into-drawer t)
 (setq org-log-done 'time)
 
 (setq org-agenda-todo-ignore-scheduled nil)
