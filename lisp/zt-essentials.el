@@ -1,4 +1,4 @@
-
+(set-default-coding-systems 'utf-8)
 ;; Keybinds
 (define-key global-map (kbd "M-o") #'other-window)
 (define-key global-map (kbd "C-,") #'duplicate-dwim)
@@ -109,15 +109,6 @@
 (setq tramp-use-scp-direct-remote-copying t)
 (setq tramp-verbose 2)
 
-(setq savehist-additional-variables
-      '(kill-ring                            ; clipboard
-	register-alist                       ; macros
-	mark-ring global-mark-ring           ; marks
-	search-ring regexp-search-ring))     ; searches
-(setq savehist-file (expand-file-name "cache/history" user-emacs-directory))
-(setq save-place-file (expand-file-name "cache/saveplace" user-emacs-directory))
-(setq save-place-limit 600)
-
 (setq tab-always-indent t)
 (setq tab-width 4)
 
@@ -133,18 +124,14 @@
 (setq grep-find-ignored-directories
       '("SCCS" "RCS" "CVS" "MCVS" ".src" ".svn" ".jj" ".git" ".hg" ".bzr" "_MTN" "_darcs" "{arch}" "node_modules" "build" "dist"))
 
-
-;; We want auto-save, but no #file# cluterring, so everything goes under our config cache/
-(make-directory (expand-file-name "cache/auto-saves/" user-emacs-directory) t)
-(setq auto-save-list-file-prefix (expand-file-name "cache/auto-saves/sessions/" user-emacs-directory)
-      auto-save-file-name-transforms `((".*" ,(expand-file-name "cache/auto-saves/" user-emacs-directory) t)))
-
-
-(setq display-line-numbers-type t)
-(setq display-line-numbers-width 4)
-(setq display-line-numbers-widen t)
-(add-hook 'prog-mode-hook #'display-line-numbers-mode)
-(add-hook 'text-mode-hook #'display-line-numbers-mode)
+(use-package display-line-numbers
+  :ensure nil
+  :config
+  (setq display-line-numbers-type t)
+  (setq display-line-numbers-width 4)
+  (setq display-line-numbers-widen t)
+  (add-hook 'prog-mode-hook #'display-line-numbers-mode)
+  (add-hook 'text-mode-hook #'display-line-numbers-mode))
 
 ;; So eshell git commands open an instance of THIS config of Emacs
 (setenv "GIT_EDITOR" (format "emacs --init-dir=%s " (shell-quote-argument user-emacs-directory)))
@@ -161,8 +148,12 @@
               (when (file-exists-p private-file)
                 (load private-file)))))
 
-(which-key-mode 1)
-(setq which-key-idle-delay 0.1)
+
+(use-package which-key
+  :ensure nil
+  :config
+  (which-key-mode 1)
+  (setq which-key-idle-delay 0.1))
 
 (use-package rg
   :ensure t
@@ -175,6 +166,24 @@
 (use-package savehist
   :ensure nil
   :config
-  (savehist-mode 1))
+  (savehist-mode 1)
+  (setq savehist-additional-variables
+	'(kill-ring                            ; clipboard
+	  register-alist                       ; macros
+	  mark-ring global-mark-ring           ; marks
+	  search-ring regexp-search-ring))     ; searches
+  (setq savehist-file (expand-file-name "cache/history" user-emacs-directory)))
+
+(use-package saveplace
+  :ensure nil
+  :config
+  (setq save-place-file (expand-file-name "cache/saveplace" user-emacs-directory))
+  (setq save-place-limit 600))
+
+;; We want auto-save, but no #file# cluterring, so everything goes under our config cache/
+(make-directory (expand-file-name "cache/auto-saves/" user-emacs-directory) t)
+(setq auto-save-list-file-prefix (expand-file-name "cache/auto-saves/sessions/" user-emacs-directory)
+      auto-save-file-name-transforms `((".*" ,(expand-file-name "cache/auto-saves/" user-emacs-directory) t)))
+
 
 (provide 'zt-essentials)

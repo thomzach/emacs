@@ -89,4 +89,7 @@
 
 (remove-hook 'xref-backend-functions #'etags--xref-backend)
 
+(use-package clang-format
+  :ensure t)
+
 (provide 'zt-eglot)
