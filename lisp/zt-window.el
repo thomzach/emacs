@@ -1,3 +1,4 @@
+;;; -*- lexical-binding: t; -*-
 (use-package pulsar
   :ensure t
   :bind
@@ -23,19 +24,57 @@
   :init
   (persp-mode))
 
-;; TODO move to zt-window.el
 (use-package perfect-margin
   :ensure t
+  :functions perfect-margin-mode
   :config
   (setq perfect-margin-visible-width 150)
-  (perfect-margin-mode t))
+  ;; auto-center minibuffer windows
+  (setq perfect-margin-ignore-filters nil)
+  ;; auto-center special windows
+  (setq perfect-margin-ignore-regexps nil)
+  (perfect-margin-mode 1))
 
+(use-package compile
+  :ensure nil
+  :config
+  (setq compilation-always-kill t)
+  (setq compilation-scroll-output t)
+  (setq ansi-color-for-compilation-mode t)
+  (add-hook 'compilation-filter-hook #'ansi-color-compilation-filter))
 
-;; TODO compile
-(setq compilation-always-kill t)
-(setq compilation-scroll-output t)
-(setq ansi-color-for-compilation-mode t)
-(add-hook 'compilation-filter-hook #'ansi-color-compilation-filter)
-
+(use-package window
+  :ensure nil
+  :custom
+  (display-buffer-alist
+   '(("\\*\\(Backtrace\\|Warnings\\|Compile-Log\\|Messages\\|Bookmark List\\|Occur\\|eldoc\\)\\*"
+      (display-buffer-in-side-window)
+      (window-height . 0.25)
+      (side . bottom)
+      (slot . 0))
+     ("\\*\\([Hh]elp\\)\\*"
+      (display-buffer-in-side-window)
+      (window-width . 75)
+      (side . right)
+      (slot . 0))
+     ("\\*\\(Flymake diagnostics\\|Completions\\)"
+      (display-buffer-in-side-window)
+      (window-height . 0.25)
+      (side . bottom)
+      (slot . 2))
+     ("\\*\\(grep\\|xref\\|find\\)\\*"
+      (display-buffer-in-side-window)
+      (window-height . 0.25)
+      (side . bottom)
+      (slot . 1))
+     ;; ("\\*compilation\\*"
+     ;;  (display-buffer-reuse-mode-window
+     ;;   display-buffer-below-selected)
+     ;;  (window-height . 0.5))
+     ("\\magit:"
+      (display-buffer-same-window))
+     ("\\*compilation\\*"
+      (display-buffer-same-window))
+     )))
 
 (provide 'zt-window)
