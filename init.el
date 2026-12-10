@@ -9,15 +9,17 @@
 
 (setq custom-file (make-temp-file "emacs-custom-"))
 
-;; (mapc
-;;  (lambda (string)
-;;    (add-to-list 'load-path (locate-user-emacs-file string)))
-;;  '("prot-lisp" "prot-emacs-modules"))
-
 (mapc
  (lambda (string)
    (add-to-list 'load-path (locate-user-emacs-file string)))
  '("lisp" ))
+
+;; Runs 'private.el' after Emacs inits
+(add-hook 'after-init-hook
+          (lambda ()
+            (let ((private-file (expand-file-name "private.el" user-emacs-directory)))
+              (when (file-exists-p private-file)
+                (load private-file)))))
 
 (require 'package)
 
@@ -61,7 +63,7 @@
 
 (require 'zt-themes)
 (require 'zt-essentials)
-;; (require 'zt-ai)
+(require 'zt-ai)
 (require 'zt-git)
 (require 'zt-completion)
 (require 'zt-diff)
